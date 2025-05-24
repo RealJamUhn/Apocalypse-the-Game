@@ -2,15 +2,16 @@ using UnityEngine;
 
 public class BossControl : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private CharacterController control;
+    [SerializeField] private float z;
+    [SerializeField] private float x;
 
-    // Update is called once per frame
     void Update()
     {
-        
+        x = Input.GetAxisRaw("Horizontal");
+        z = Input.GetAxisRaw("Vertical");
+        Vector3 move = new Vector3(x*5*Time.deltaTime, 0, z*5*Time.deltaTime);
+
+        control.Move(move);
     }
 }
