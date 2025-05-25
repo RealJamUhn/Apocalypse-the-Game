@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MyCam : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class MyCam : MonoBehaviour
     private float targetRotation;
     private float prevLoc;
     private float targetLoc;
+    [SerializeField] private RawImage crosshair;
 
     private void Start()
     {
@@ -28,6 +30,7 @@ public class MyCam : MonoBehaviour
         prev = Camera.main.fieldOfView;
         prevRotation = Camera.main.transform.localEulerAngles.x;
         prevLoc = Camera.main.transform.position.y;
+        crosshair.enabled = false;
     }
 
     private void Update()
@@ -49,12 +52,15 @@ public class MyCam : MonoBehaviour
 
         if (Input.GetMouseButton(1))
         {
+            crosshair.enabled = true;
             targetFOV = 25;
             targetRotation = 8;
             targetLoc = 2.5f;
+
         }
         else
         {
+            crosshair.enabled = false;
             targetFOV = prev;
             targetRotation = prevRotation;
             targetLoc = prevLoc;
