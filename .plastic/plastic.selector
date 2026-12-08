@@ -1,4 +1,0 @@
-repository "apocalypse/apocalypse@2475774740548@cloud"
-  path "/"
-    br "/main"
-    co "/main"
